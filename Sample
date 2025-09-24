@@ -1,0 +1,47 @@
+package sample;
+
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+
+public class Sample extends JFrame implements ActionListener {
+    
+    FlowLayout fl = new FlowLayout();
+    Font bFont = new Font("Arial",Font.BOLD,16);
+    
+    JLabel lb1 = new JLabel("Enter your name: ");
+    JTextField tf = new JTextField(10);
+    JButton bt = new JButton ("Click Me");
+    JLabel lb2 = new JLabel("");
+
+    public Sample(){
+        
+    super("Sample Event");
+    setSize(275,255);
+    setLayout(fl);
+    
+    lb1.setFont(bFont);
+    lb2.setFont(bFont);
+    add(lb1);
+    
+    add(tf);
+    add(bt);
+    add(lb2);
+    
+    setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    bt.addActionListener(this);
+    }
+    
+    @Override
+    public void actionPerformed(ActionEvent e){
+    String name = tf.getText();
+    String greet = "Hi, "+ name;
+    lb2.setText(greet);
+    }
+   
+    public static void main(String[] args) {
+         Sample sc = new Sample();
+        sc.setVisible(true);
+    }
+    
+}
